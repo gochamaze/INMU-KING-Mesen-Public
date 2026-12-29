@@ -4,12 +4,18 @@ How much video and audio can two NES controller ports carry? In this experiment,
 
 **The complete run has been observed in Mesen only. Physical playback remains unverified.** The [hardware notes](HARDWARE.md) describe the timing constraints, comparison points and reference hashes.
 
+## Replay data
+
+[Download the complete two-port input stream](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/round129.bin) · [Format, reset and verification](HARDWARE.md#reading-round129bin)
+
+The same input drives both recordings. No source MV is needed. The file contains encoded audio and picture data, including the ending. A compatible two-port replay device or emulator adapter must advance on controller latches within frames. Physical replay is unverified. Playback includes flashes and loud audio.
+
 ## Recordings
 
 | Edition | Title | Image |
 |---|---|---|
-| Round 129 | An Experimental Study of Audio-Visual Playback via NES Controller Inputs \| INMU KING | 1280 × 960 |
-| Round 132 | Visualization of NES Hardware Behavior During Controller-Driven Audio-Visual Playback \| INMU KING | 1280 × 800 |
+| Round 129 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING](https://youtu.be/EpcKoq1JC2s) | 1280 × 960 |
+| Round 132 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING (CPU, RAM & Input Visualization)](https://youtu.be/jSzqpd-fk9Q) | 1280 × 800 |
 
 Both recordings use the same 19,380-frame run. The second adds visualizations derived from execution logs in postproduction. Both contain static and flashing images.
 
@@ -21,7 +27,7 @@ Both recordings use the same 19,380-frame run. The second adds visualizations de
 
 ## What runs here
 
-The Python examples implement the general tile encoder and palette selector. Their synthetic tests run without a ROM, video or emulator. This repository does not contain the complete playback program, controller stream, media, game assets or production pipeline. The opening TAS alone cannot replay the recording.
+The Python examples implement the general tile encoder and palette selector. Their synthetic tests run without a ROM, video or emulator. The repository includes the input stream. It omits the game ROM, source MV, production Lua and production pipeline. The opening FM2 alone cannot replay the recording.
 
 Tested with Python 3.14, NumPy 2.5.4, Pillow 12.3.0 and SciPy 1.18.1 on Windows. In a clean environment:
 
