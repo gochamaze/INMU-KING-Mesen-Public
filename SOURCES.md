@@ -2,7 +2,7 @@
 
 ## Media
 
-- Original song — YAJU-MC, “INMU KING” (原曲：YAJU-MC「INMU KING」)
+- Original song — YAJU-MC, “INMU KING”
 - [Original video, revised YouTube edit](https://www.youtube.com/watch?v=RkcI7ase0H0)
 - [Video materials by yjmn](https://yjmn.itch.io/inmu-king-video-materials)
 - [Intro audio, Niconi Commons nc75688](https://commons.nicovideo.jp/works/nc75688)

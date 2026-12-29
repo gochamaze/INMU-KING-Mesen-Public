@@ -4,7 +4,7 @@
 
 [Download INMU-KING-Lives.r08](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/INMU-KING-Lives.r08) or use the identical `round129.bin` in this revision. The [earlier edition](https://github.com/gochamaze/INMU-KING-Mesen-Public/tree/e32483d9ea03b4c33b9aa1341d00ba211432c9fe) has a shorter ending. Check the hash before comparing runs.
 
-実機向けの入力はリセット直後から始まります。途中開始の動画に合わせて先頭を切り取ると同期できません。残機画面はF19312からF19452まで続き、最後の入力はF19422です。
+Start playback immediately after reset. Trimming the input stream to match a video excerpt will break synchronization. The lives screen spans frames 19,312 through 19,452. The console reads the last input at frame 19,422.
 
 ## Scope
 
