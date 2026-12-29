@@ -1,0 +1,56 @@
+-- Round 129 controller replay for Mesen 2.1.1. Start with a fresh game.
+-- Generated from the two-port input stream. No file or network access.
+local tape = (table.concat({
+@DATA@
+}):gsub("..", function(s) return string.char(tonumber(s, 16)) end))
+assert(#tape == 4602918, "Incomplete replay")
+local frame, n, prev, a, b = 0, 0, 0, 0, 0
+local ready, started = false, false
+
+emu.addEventCallback(function()
+    frame, n, prev, a, b = 0, 0, 0, 0, 0
+    ready = true
+end, emu.eventType.reset)
+
+emu.addEventCallback(function()
+    if not started then
+        started = true
+        emu.reset()
+    end
+end, emu.eventType.inputPolled)
+
+-- One record per falling latch edge. Both ports share this record.
+emu.addMemoryCallback(function(_, v)
+    if not ready then return end
+    if prev == 1 and (v & 1) == 0 then
+        n = n + 1
+        a, b = tape:byte(n * 2 - 1, n * 2)
+        a, b = a or 64, b or 0
+    end
+    prev = v & 1
+end, emu.callbackType.write, 0x4016, 0x4016)
+
+-- The two serial clocks advance independently.
+emu.addMemoryCallback(function()
+    if not ready then return end
+    local bit = a >> 7
+    a = (a << 1) & 255
+    return 64 | bit
+end, emu.callbackType.read, 0x4016, 0x4016)
+
+emu.addMemoryCallback(function()
+    if not ready then return end
+    local bit = b >> 7
+    b = (b << 1) & 255
+    return 64 | bit
+end, emu.callbackType.read, 0x4017, 0x4017)
+
+emu.addEventCallback(function()
+    if not ready then return end
+    frame = frame + 1
+    local expected = frame == 4039 and 4809 or frame == 19380 and 2301459
+    if expected then
+        emu.log("Frame " .. frame .. ": " .. n .. " records, expected " .. expected)
+        if n ~= expected then emu.log("Desync. Check the ROM and reset settings.") end
+    end
+end, emu.eventType.endFrame)

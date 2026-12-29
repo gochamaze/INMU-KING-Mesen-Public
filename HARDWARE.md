@@ -29,6 +29,12 @@ The opening was captured from actual emulated reads. 4,029 software polls yielde
 
 A second Mesen run supplied only the flat stream through controller read callbacks after reset. It consumed 4,809 records by the end of F4039 and 2,301,459 by F19380. All 2,296,800 compared DAC writes matched. The [reference nametable and OAM digest](RESULTS.md#sha-256) matched across all 19,380 frames. This checks the logical stream. The timing margins, reset behavior and electrical interface of a physical device remain untested.
 
+## TAStm32
+
+From the extracted repository, run `python build_replay.py --r08` with Python 3.8+ or copy `round129.bin` to `round129.r08` unchanged. Both files must have the same SHA-256 above. The [upstream r08 reader](https://github.com/Ownasaurus/TAStm32/blob/master/python/r08.py) with players [1, 5] returned 2,301,459 two-byte records that rejoined byte for byte. These numbers identify the first data lane of each port.
+
+This test covers file parsing only. USB delivery, firmware behavior, short latch intervals and physical synchronization remain unverified. For emulator playback use [the Mesen instructions](README.md).
+
 ## Compatibility considerations
 
 The upstream [opening TAS credited to ratnes](SOURCES.md#tas-inputs) ends at the World 1-2 transition. Reaching that point confirms only the opening sequence. Reset timing, poll alignment and the handling of opposing directions on both ports can affect synchronization. Later phases also depend on the replay device's input format, buffering and ability to handle multiple reads within a frame.

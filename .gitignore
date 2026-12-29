@@ -12,3 +12,7 @@
 !/test_tiles.py
 !/tile_codec.py
 !/round129.bin
+!/reader.lua.in
+!/build_replay.py
+!/play.lua
+!/Play-Mesen.cmd
