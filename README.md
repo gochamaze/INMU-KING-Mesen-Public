@@ -20,7 +20,7 @@ How much video and audio can two NES controller ports carry? In this experiment,
 /path/to/Mesen --doNotSaveSettings --nes.allowInvalidInput=true --nes.ramPowerOnState=AllZeros --nes.randomizeCpuPpuAlignment=false --nes.randomizeMapperPowerOnState=false --nes.consoleType=Nes001 --debug.scriptWindow.scriptTimeout=10 --debug.scriptWindow.autoStartScriptOnLoad=true "/path/to/Super Mario Bros. (World).nes" "$PWD/play.lua"
 ~~~
 
-The standalone [play.lua](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/play.lua) embeds the controller stream. It needs no Python, source MV, external sound, file access permission or separate input file. Use the Lua script window if loading it manually, with the settings above. Mesen's movie player cannot open the raw .bin or .r08. The run starts with normal gameplay for about 67 seconds, then switches to the audiovisual sequence. The instrument panel in Round 132 was added after capture.
+The standalone [play.lua](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/play.lua) embeds the controller stream. It needs no Python, source MV, external sound, file access permission or separate input file. Use the Lua script window if loading it manually, with the settings above. Mesen's movie player cannot open the raw .bin or .r08. The run starts with normal gameplay for about 67 seconds, then switches to the audiovisual sequence. The visualization uses CPU, RAM and controller data recorded during emulation. Only the game screen appears in Mesen.
 
 If the game continues normally past World 1-2, check that the script is running, verify the ROM hash and restart with the launcher. The script logs 4,809 records at frame 4,039 and 2,312,259 at frame 19,452. Stop the script before returning to normal play.
 
@@ -42,16 +42,16 @@ The ZIP includes both names for the same stream. Only one copy is needed. To reb
 
 実機検証用の [INMU-KING-Lives.r08](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/INMU-KING-Lives.r08) はそのままダウンロードできます。TAStm32のファイル読み込みは確認済みです。実機での同期は未検証です。
 
-## Earlier recordings
+## YouTube · 修正版の動画
 
-| Edition | Title | Image |
+| View | Title | Resolution |
 |---|---|---|
-| Round 129 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING](https://youtu.be/EpcKoq1JC2s) | 1280 × 960 |
-| Round 132 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING (CPU, RAM & Input Visualization)](https://youtu.be/jSzqpd-fk9Q) | 1280 × 800 |
+| Game screen · ゲーム画面 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING](https://youtu.be/9ytKbagNePA) | 1280 × 960 |
+| CPU, RAM & input · 内部情報 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING (CPU, RAM & Input Visualization)](https://youtu.be/Mmj5hNXTgmY) | 1280 × 800 |
 
-These links point to the [earlier 19,380-frame edition](https://github.com/gochamaze/INMU-KING-Mesen-Public/tree/e32483d9ea03b4c33b9aa1341d00ba211432c9fe). The current replay has a longer ending. The second video adds instruments from execution logs. Both videos contain static and flashing images.
+Both videos show the full 19,452-frame replay included here. The lives screen lasts 141 frames (about 2.35 seconds). In the visualization, watch LATCH TOTAL climb to 2,312,259 during the ending. Both videos contain flashing images and loud audio.
 
-リンク先は延長前の動画です。このリポジトリの再生データは残機表示を延ばした全19,452フレーム版です。
+どちらもこのリポジトリの入力データに対応する全19,452フレームの動画です。最後の残機画面は約2.35秒間続きます。内部情報版では、残機表示中も入力の累計（LATCH TOTAL）が2,312,259組まで増える様子を確認できます。点滅と大きな音にご注意ください。
 
 ## Documentation
 
