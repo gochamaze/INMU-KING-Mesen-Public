@@ -2,7 +2,7 @@
 
 ## What the recording shows
 
-Mesen recorded 19,380 NTSC frames from startup to the lives screen (about 322.47 seconds). The game-only video shows the emulator output. The instrumented version adds meters drawn offline from controller, CPU, memory and audio logs. Those meters are outside the console display.
+Mesen recorded 19,452 NTSC frames from startup to the lives screen (about 323.67 seconds). The game-only video shows the emulator output. The instrumented version adds meters drawn offline from controller, CPU, memory and audio logs. Those meters are outside the console display.
 
 ## Encoding the release candidates
 
@@ -23,7 +23,8 @@ Mesen recorded 19,380 NTSC frames from startup to the lives screen (about 322.47
 | F4040 | First match between preceding input and the leading write sequence. |
 | Around F4256 | The MV follows the color bars, portrait and static. |
 | F19020 | Reception and writes continue as the underground scene returns. |
-| F19350–19352 | Final reception, final writes and display blanking. |
+| F19312–19452 | Lives screen, 141 frames including 72 extra updates in the input stream. |
+| F19422 | Last input record. The console runs 30 more frames. |
 
 Arbitrary code execution (ACE) lets the CPU leave the game's normal control flow and execute a program in RAM. After the external input sequence, Lua returns serial values for both controllers and checks the loaded program in RAM. The emulator receives no MP4.
 
@@ -33,8 +34,8 @@ Arbitrary code execution (ACE) lets the CPU leave the game's normal control flow
 |---|---|
 | Port 1 | Primarily seven-bit DAC samples stored in bytes |
 | Port 2 | Eight-bit video, palette, sprite and control data |
-| Transfer | 150 pairs × 15,312 updates = 2,296,800 pairs |
-| Tape | 4,593,600 bytes excluding normal input and initialization |
+| Transfer | 150 pairs × 15,384 updates = 2,307,600 pairs |
+| Tape | 4,615,200 bytes excluding normal input and initialization |
 | Nominal sample rate | About 9,015 samples/s with some interval variation |
 
 The source is converted to mono and scaled to the DAC range. Static also uses the internal noise channel. The ending simulates a return to gameplay while playback continues. The final mix comes from Mesen. Matching DAC values alone cannot establish identical mixed audio.
@@ -50,7 +51,7 @@ The source is converted to mono and scaled to the DAC range. Static also uses th
 
 The original has 5,813 source frames and the revision has 5,823. Each uses its own audio. Round 129 applies to the revision only. The portrait and return also differ from the earlier edit. Verifying playback of an encoded input stream leaves raw-media encoding, physical input timing and console playback unverified.
 
-## Round 129 finishing passes
+## Round 129 finishing passes (original edition)
 
 The frame numbers below count Mesen frames starting at one. MV timestamps are relative to F4256. Each of the 1,821 MV pictures occupies eight display frames.
 
@@ -78,4 +79,4 @@ for rgb in frames:
 
 **Checks.** Attribute bytes changed in 1,259 pictures. At 928 sampled pictures with a mean absolute difference of at least 25 on the 0–255 scale, the share of cells receiving a non-neutral palette fell from 85.21% to 2.23% among cells whose mean RGB range was below 20. For strong blue cells (B−R > 45 and B−G > 25), blue assignment fell from 100% to 92.91%. These are palette statistics, not semantic accuracy. Brief A–B–A reversals fell from 152 to 32 for cells with mean absolute channel changes below 8 on each side. Neutral still includes a pale blue highlight.
 
-A local Mesen run reached F19380 with zero DAC mismatches. One capture per picture matched the tile renderer for 1,790 regular pictures and the previous capture for the 31 protected pictures. These figures describe the intermediate Round 123 run. See [release tests](RESULTS.md) for the final recording.
+The original Mesen run reached F19380 with zero DAC mismatches. One capture per picture matched the tile renderer for 1,790 regular pictures and the previous capture for the 31 protected pictures. These figures describe the intermediate Round 123 run. See [release tests](RESULTS.md) for the final recording.

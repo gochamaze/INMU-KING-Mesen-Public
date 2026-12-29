@@ -4,7 +4,7 @@ import argparse
 import hashlib
 
 ROOT = Path(__file__).resolve().parent
-SHA256 = "e55408e36f4b10d68cd3015b60d75ffa15263e7d35d4329d175589dd25d660cb"
+SHA256 = "23123d0a38daac41d6c88e832f4e73561966ff415d1d770de707b1e6f27b5d9d"
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
     data = args.source.read_bytes()
     if hashlib.sha256(data).hexdigest() != SHA256:
-        parser.error("Expected the unmodified Round 129 stream. Check the download.")
+        parser.error("Expected the extended lives-screen stream. Check the download.")
     dest = ROOT / "round129.r08"
     if args.r08 and dest.exists() and dest.read_bytes() != data:
         parser.error("Refusing to replace a different round129.r08")

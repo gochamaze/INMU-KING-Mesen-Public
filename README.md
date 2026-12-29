@@ -4,6 +4,10 @@ How much video and audio can two NES controller ports carry? In this experiment,
 
 **The complete run has been observed in Mesen only. Physical playback remains unverified.** The [hardware notes](HARDWARE.md) describe the timing constraints, comparison points and reference hashes.
 
+**Extended ending · 5:23.67** — The lives screen now lasts 141 frames (2.35 s). The replay supplies 10,800 additional two-port records over 72 updates. The last 30 frames follow the final input. [Download the input file](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/INMU-KING-Lives.r08) · [Verification](RESULTS.md)
+
+**残機表示を延長した版です。** 72フレーム分の入力を追加し、残機画面を約2.35秒に延ばしました。旧版をお持ちの場合は、新しいZIPを別のフォルダーに展開してください。Mesenでは新しい `play.lua` を使用します。
+
 ## Play in Mesen · [日本語の再生手順](#日本語の再生手順)
 
 **Flashing images and loud audio. Lower the volume before starting.** This resets the emulated console. Save any current progress first.
@@ -18,7 +22,7 @@ How much video and audio can two NES controller ports carry? In this experiment,
 
 The standalone [play.lua](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/play.lua) embeds the controller stream. It needs no Python, source MV, external sound, file access permission or separate input file. Use the Lua script window if loading it manually, with the settings above. Mesen's movie player cannot open the raw .bin or .r08. The run starts with normal gameplay for about 67 seconds, then switches to the audiovisual sequence. The instrument panel in Round 132 was added after capture.
 
-If the game continues normally past World 1-2, check that the script is running, verify the ROM hash and restart with the launcher. The script logs 4,809 records at frame 4,039 and 2,301,459 at frame 19,380. Stop the script before returning to normal play.
+If the game continues normally past World 1-2, check that the script is running, verify the ROM hash and restart with the launcher. The script logs 4,809 records at frame 4,039 and 2,312,259 at frame 19,452. Stop the script before returning to normal play.
 
 ## 日本語の再生手順
 
@@ -32,20 +36,22 @@ If the game continues normally past World 1-2, check that the script is running,
 
 ## Hardware and optional tools
 
-[Two-port data](round129.bin) · [TAStm32 and .r08](HARDWARE.md#tastm32) · [Reader source](reader.lua.in)
+[Download INMU-KING-Lives.r08](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/INMU-KING-Lives.r08) · [Same bytes as round129.bin](round129.bin) · [TAStm32 and .r08](HARDWARE.md#tastm32) · [Reader source](reader.lua.in)
 
-To rebuild the bundled script, run `python build_replay.py` with Python 3.8+ in the extracted folder. Add `--r08` to also write a byte-identical `round129.r08`. The builder checks the stream's SHA-256 before writing. To rebuild from that copy, run `python build_replay.py round129.r08`.
+The ZIP includes both names for the same stream. Only one copy is needed. To rebuild `play.lua` with Python 3.8+, run `python build_replay.py INMU-KING-Lives.r08`. Without arguments the builder checks and reads `round129.bin`. The older `--r08` option still exports a copy as `round129.r08`.
 
-実機検証用の入力ファイルは展開先で `python build_replay.py --r08` を実行すると作成できます。TAStm32の読み込み処理でデータの一致を確認しました。実機での動作は未検証です。
+実機検証用の [INMU-KING-Lives.r08](https://raw.githubusercontent.com/gochamaze/INMU-KING-Mesen-Public/main/INMU-KING-Lives.r08) はそのままダウンロードできます。TAStm32のファイル読み込みは確認済みです。実機での同期は未検証です。
 
-## Recordings
+## Earlier recordings
 
 | Edition | Title | Image |
 |---|---|---|
 | Round 129 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING](https://youtu.be/EpcKoq1JC2s) | 1280 × 960 |
 | Round 132 | [\[TAS\] NES Super Mario Bros. "ACE showcase" - INMU KING (CPU, RAM & Input Visualization)](https://youtu.be/jSzqpd-fk9Q) | 1280 × 800 |
 
-Both recordings use the same 19,380-frame run. The second adds visualizations derived from execution logs in postproduction. Both contain static and flashing images.
+These links point to the [earlier 19,380-frame edition](https://github.com/gochamaze/INMU-KING-Mesen-Public/tree/e32483d9ea03b4c33b9aa1341d00ba211432c9fe). The current replay has a longer ending. The second video adds instruments from execution logs. Both videos contain static and flashing images.
+
+リンク先は延長前の動画です。このリポジトリの再生データは残機表示を延ばした全19,452フレーム版です。
 
 ## Documentation
 

@@ -3,7 +3,7 @@
 local tape = (table.concat({
 @DATA@
 }):gsub("..", function(s) return string.char(tonumber(s, 16)) end))
-assert(#tape == 4602918, "Incomplete replay")
+assert(#tape == 4624518, "Incomplete replay")
 local frame, n, prev, a, b = 0, 0, 0, 0, 0
 local ready, started = false, false
 
@@ -48,7 +48,7 @@ end, emu.callbackType.read, 0x4017, 0x4017)
 emu.addEventCallback(function()
     if not ready then return end
     frame = frame + 1
-    local expected = frame == 4039 and 4809 or frame == 19380 and 2301459
+    local expected = frame == 4039 and 4809 or frame == 19452 and 2312259
     if expected then
         emu.log("Frame " .. frame .. ": " .. n .. " records, expected " .. expected)
         if n ~= expected then emu.log("Desync. Check the ROM and reset settings.") end

@@ -1,6 +1,23 @@
-# Release pair · Round 129 game and Round 132 instruments
+# Extended lives screen · Mesen 2.1.1
 
-The game-only MP4 below remains current. The Round 132 instrumented MP4 replaces the Round 129 instrumented export. Both use the same continuous Mesen recording.
+The 19,452-frame run lasts 323.67 seconds. Compared with the [earlier edition](https://github.com/gochamaze/INMU-KING-Mesen-Public/tree/e32483d9ea03b4c33b9aa1341d00ba211432c9fe), 72 extra updates add 10,800 two-port records before the ending. The game and instrumented exports both show the lives screen for 141 frames. The instrumented ending uses Mesen logs from the extended run.
+
+| Check | Result |
+|---|---|
+| Two-port records | 2,312,259 including opening and initialization |
+| Transfer | 15,384 updates, 2,307,600 DAC writes checked, zero mismatches |
+| F19312–19422 | 111 frames of lives display with 150 latches per frame |
+| F19423–19452 | 30 frames with no additional latches |
+| Independent stream replay vs instrumented capture | Nametable and OAM bytes matched at F19101–19452 inclusive |
+| TAStm32 Python reader | All records rejoined byte for byte. Hardware unverified. |
+
+SHA-256 of the 19,452 ASCII log lines (each `PPU <frame> <hex>` with one LF, decimal frames starting at 1, 2,048 nametable bytes then 256 OAM bytes in lowercase hex) is `e27ad8f2f377dc97ec7e918aa13e33fe7a3bf99ce87496fd29b85b6e14eeca82`. See [hardware notes](HARDWARE.md) for the stream and script hashes.
+
+---
+
+# Archived release pair · Round 129 game and Round 132 instruments
+
+The following checks refer to the earlier 19,380-frame run. The Round 132 instrumented MP4 replaces the Round 129 instrumented export. Both use the same continuous Mesen recording.
 
 | Round 132 check | Result |
 |---|---|
