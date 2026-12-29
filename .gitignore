@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/HARDWARE.md
+!/METHODS.md
+!/README.md
+!/RESULTS.md
+!/SOURCES.md
+!/adaptive_color.py
+!/encode_pages.py
+!/requirements.txt
+!/test_color.py
+!/test_tiles.py
+!/tile_codec.py
